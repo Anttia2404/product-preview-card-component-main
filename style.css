@@ -1,0 +1,141 @@
+/* --- Cài đặt cơ bản & Reset --- */
+:root {
+  --dark-cyan: hsl(158, 36%, 37%);
+  --cream: hsl(30, 38%, 92%);
+  --very-dark-blue: hsl(212, 21%, 14%);
+  --dark-grayish-blue: hsl(228, 12%, 48%);
+  --white: hsl(0, 0%, 100%);
+  --font-body: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--cream);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: var(--font-body);
+  color: var(--dark-grayish-blue);
+  padding: 20px; /* Thêm padding để thẻ không dính vào cạnh màn hình mobile */
+}
+
+/* --- Layout chính của card --- */
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 cột bằng nhau cho desktop */
+  max-width: 600px;
+  background-color: var(--white);
+  border-radius: 10px;
+  overflow: hidden; /* Quan trọng: để bo góc hoạt động đúng với ảnh con */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* --- Container chứa ảnh --- */
+.img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Đảm bảo ảnh lấp đầy container mà không bị méo */
+  display: block; /* Xóa khoảng trắng thừa dưới ảnh */
+}
+
+/* --- Phần nội dung bên phải --- */
+.content {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Tạo khoảng cách đều giữa các phần tử */
+}
+
+.category {
+  font-size: 12px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  color: var(--very-dark-blue);
+  line-height: 1;
+}
+
+.description {
+  line-height: 1.6;
+}
+
+/* --- Phần giá tiền --- */
+.cost {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.new-cost {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  color: var(--dark-cyan);
+}
+
+.old-cost {
+  text-decoration: line-through;
+}
+
+/* --- Nút Add to Cart --- */
+.add-to-cart {
+  width: 100%;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: var(--dark-cyan);
+  border: none;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-to-cart:hover {
+  background-color: hsl(158, 42%, 18%);
+}
+
+/* --- Footer --- */
+footer {
+  margin-top: 20px;
+}
+.attribution {
+  font-size: 11px;
+  text-align: center;
+}
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+
+/* --- Cấu hình cho Mobile (Responsive) --- */
+@media (max-width: 600px) {
+  .container {
+    grid-template-columns: 1fr; /* Chuyển thành 1 cột */
+    max-width: 375px; /* Giới hạn chiều rộng trên mobile */
+  }
+
+  .content {
+    padding: 24px;
+    gap: 15px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+}
